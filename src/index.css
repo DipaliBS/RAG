@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-forest-950: #0F261C;
+  --color-forest-900: #1B4332;
+  --color-forest-800: #23533E;
+  --color-forest-700: #2D6A4F;
+  --color-forest-100: #E6EFEA;
+  --color-forest-50: #F2F7F4;
+
+  --color-gold-600: #8A6A32;
+  --color-gold-500: #B08D57;
+  --color-gold-100: #F5EFE4;
+
+  --color-canvas: #F8FAF8;
+  --color-surface: #FFFFFF;
+  --color-ink: #142019;
+  --color-ink-muted: #4C5B52;
+  --color-border-hairline: #DCE4DF;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+  }
+
+  .prose-legal {
+    font-family: var(--font-serif);
+    line-height: 1.7;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars for legal reading panes */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5CF;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9FB0A6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
